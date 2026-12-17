@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oblique Triangles Review</title>
+<style>
+:root{--ink:#12233f;--blue:#2457a6;--gray:#5b6b82;--line:#c9d5e6;--ok:#1f7a4d;--bad:#b3261e;--hl:#fff1b8}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f3f6fb;background-image:linear-gradient(#dfe7f3 1px,transparent 1px),linear-gradient(90deg,#dfe7f3 1px,transparent 1px);background-size:24px 24px}
+header,main,nav,#warn{max-width:860px;margin:0 auto;padding:0 16px}
+h1{font:700 30px/1.15 Georgia,serif;margin:22px 0 4px}h2{font:700 22px Georgia,serif;margin:0 0 10px}
+.sub{color:var(--gray);margin:0 0 14px}
+nav{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;min-height:42px}
+button:hover{background:#eaf1fb}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav button.on{background:var(--ink);color:#fff}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}.pri:hover{background:#1b4585}
+.card{background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:18px;margin-bottom:14px}
+#warn{background:var(--hl);border:1.5px solid #c9a400;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border:0}.trow .nm{flex:1 1 250px;font-weight:600}.trow small{display:block;font-weight:400;color:var(--gray)}
+.rate{display:flex;gap:6px;flex-wrap:wrap}.rate button{padding:6px 10px;min-height:38px;font-size:15px}
+.rate button[aria-pressed=true].k{background:#d6f0e1;border-color:var(--ok);font-weight:700}
+.rate button[aria-pressed=true].t{background:var(--hl);border-color:#c9a400;font-weight:700}
+.rate button[aria-pressed=true].d{background:#fbd9d6;border-color:var(--bad);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chips button{font-size:15px;padding:6px 10px;min-height:38px}.chips button.on{background:var(--hl);border-color:#c9a400;font-weight:700}
+.q{font-size:18px;margin-bottom:8px}svg.tri{display:block;max-width:100%;margin:6px 0 10px;background:#f8fafd;border:1px solid var(--line);border-radius:8px}
+.fld{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.fld label{min-width:150px}
+input.m,select{font:inherit;padding:8px 10px;border:1.5px solid var(--ink);border-radius:8px;min-height:42px;width:190px;background:#fff;color:var(--ink)}select{width:auto;max-width:100%}
+.ok{border-color:var(--ok)!important;background:#e6f6ec!important}.bad{border-color:var(--bad)!important;background:#fdeceb!important}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tb button{min-width:48px;font-size:19px;padding:4px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hint,.sol{margin-top:12px;padding:12px 14px;border-radius:8px;border-left:5px solid var(--blue);background:#eaf1fb}
+.sol{background:#f7f7ef;border-color:#8a8a4a}.vid a{color:var(--blue)}.vid{margin:6px 0 0;padding-left:20px}
+.fb{margin-top:12px;font-weight:700}.fb.ok{color:var(--ok);background:none!important}.fb.bad{color:var(--bad);background:none!important}
+.big{font:700 40px Georgia,serif}.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Oblique Triangles Review</h1><p class="sub">Law of sines, ambiguous case, law of cosines, and area. All angles in degrees. Your ratings and scores are saved only in this browser on this device.</p></header>
+<nav id="tabs"><button data-v="check">My checklist</button><button data-v="practice">Practice by topic</button><button data-v="mixed">Mixed test practice</button></nav>
+<div id="warn" hidden>Your browser is not letting this page save your progress (this can happen in private browsing or inside some school-site embeds). Everything still works, but your ratings will be lost when you close the page.</div>
+<main id="app"></main>
+<script>
+const KEY='obliqueReview.v1';let mem={rate:{},stats:{}},canSave=true;
+try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');const r=localStorage.getItem(KEY);if(r)mem=JSON.parse(r)}catch(e){canSave=false}
+if(!mem.rate)mem.rate={};if(!mem.stats)mem.stats={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){canSave=false}document.getElementById('warn').hidden=canSave}
+document.getElementById('warn').hidden=canSave;
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[R(0,a.length-1)],rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,S=d=>Math.sin(rad(d)),C=d=>Math.cos(rad(d));
+const f1=x=>(Math.round(x*10)/10).toFixed(1),lc=s=>s.toLowerCase(),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const NS=[['A','B','C'],['D','E','F'],['G','H','J'],['P','Q','R'],['L','M','N']];
+const num=(label,ans,suf,tol=.15)=>({type:'num',label,ans,tol,suf});
+const sel=(label,ans,opts)=>({type:'sel',label,ans:String(ans),opts});
+function parse(s){s=s.replace(/[°\s,]/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/²/g,'^2').replace(/³/g,'^3');
+if(!s||!/^(?:\d+\.?\d*|\.\d+|pi|sqrt|[-+*/^()])+$/.test(s))return NaN;
+s=s.replace(/sqrt(\d+\.?\d*)/g,'sqrt($1)').replace(/(\d|\)|pi)(?=pi|sqrt|\()/g,'$1*').replace(/\)(?=\d)/g,')*').replace(/pi/g,'(Math.PI)').replace(/sqrt/g,'Math.sqrt').replace(/\^/g,'**');
+try{const v=Function('"use strict";return ('+s+')')();return typeof v==='number'&&isFinite(v)?v:NaN}catch(e){return NaN}}
+const close=(v,a,t)=>Math.abs(parse(v)-a)<=t,blank=v=>v.trim()==='';
+const pairOK=(v1,v2,A,t)=>(close(v1,A[0],t)&&close(v2,A[1],t))||(close(v1,A[1],t)&&close(v2,A[0],t));
+function svgTri(n,sd,L){const[a,b,c]=sd,W=320,H=200,P=38;const x=(a*a+c*c-b*b)/(2*a),y=Math.sqrt(Math.max(c*c-x*x,.01));
+const pts=[{x:x,y:y},{x:0,y:0},{x:a,y:0}],minx=Math.min(0,a,x),maxx=Math.max(0,a,x),sc=Math.min((W-2*P)/(maxx-minx),(H-2*P)/y),ox=(W-(maxx-minx)*sc)/2;
+const q=pts.map(p=>({x:ox+(p.x-minx)*sc,y:H-P-p.y*sc})),g={x:(q[0].x+q[1].x+q[2].x)/3,y:(q[0].y+q[1].y+q[2].y)/3};
+const mv=(p,from,d)=>{const dx=p.x-from.x,dy=p.y-from.y,l=Math.hypot(dx,dy)||1;return{x:p.x+dx/l*d,y:p.y+dy/l*d}};
+const T=(p,t,st)=>t===''?'':`<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" ${st}>${t}</text>`;
+let o=`<svg class="tri" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Diagram of triangle ${n.join('')}"><polygon points="${q.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="#fff" stroke="#12233f" stroke-width="2"/>`;
+q.forEach((p,i)=>{o+=T(mv(p,g,17),n[i],'font-size="16" font-weight="700" fill="#12233f"')+T(mv(p,g,-30>0?0:-1)&&{x:p.x+(g.x-p.x)*.3,y:p.y+(g.y-p.y)*.3},L.v[i],'font-size="13" fill="#2457a6"');
+const m={x:(q[(i+1)%3].x+q[(i+2)%3].x)/2,y:(q[(i+1)%3].y+q[(i+2)%3].y)/2};o+=T(mv(m,g,15),L.s[i]===''?'':String(L.s[i]),'font-size="14" fill="#12233f"')});
+return o+'</svg>'}
+const TOPICS=[
+{id:'area',name:'Area of a triangle (½ab sin C)',hint:'Use K = ½ · (side) · (side) · sin(included angle), and make sure the angle sits between the two sides you use.'},
+{id:'aas',name:'Law of sines: two angles and a side (AAS / ASA)',hint:'Find the third angle first (the angles add to 180°), then set up a law of sines ratio using a side and its opposite angle.'},
+{id:'amb',name:'Law of sines: the ambiguous case (SSA)',hint:'Compute sin B = b·sin A ÷ a: above 1 means no triangle; otherwise B and 180° − B are both candidates, so keep only those where the angles still add to less than 180°.'},
+{id:'lcs',name:'Law of cosines: two sides and the included angle (SAS)',hint:'Use a² = b² + c² − 2bc·cos A with the included angle, then take the square root.'},
+{id:'lcg',name:'Law of cosines: three sides (SSS), find an angle',hint:'Rearrange to cos A = (b² + c² − a²) ÷ (2bc), then use cos⁻¹ on your calculator.'},
+{id:'choose',name:'Choosing the right formula, and why',hint:'If you have (or can find) a side and its opposite angle, use the law of sines; with SSS or SAS and no matching pair, use the law of cosines.'},
+{id:'word',name:'Word problems',hint:'Draw and label the triangle first, then decide which law fits the information you have.'}];
+const YT=t=>({t:'Find Mathispower4u videos: '+t,u:'https://www.youtube.com/results?search_query='+encodeURIComponent('mathispower4u '+t)});
+const V1={t:'The Law of Cosines (Mathispower4u)',u:'https://www.youtube.com/watch?v=qfiWrsVfxXI'},V2={t:'Solve a Triangle Using the Law of Cosines and the Law of Sines (Mathispower4u)',u:'https://www.youtube.com/watch?v=9wyCO69Hpco'};
+const VID={area:[YT('area of a triangle using sine')],aas:[YT('law of sines')],amb:[YT('law of sines ambiguous case')],lcs:[V1,V2],lcg:[V2,V1],choose:[V2,YT('law of sines or law of cosines which to use')],word:[YT('law of sines applications'),YT('law of cosines applications')]};
+const G={};
+G.area=()=>{const n=pick(NS),[x,y,z]=n,p=R(5,20),q=R(5,20),th=R(25,160),K=.5*p*q*S(th),c=Math.sqrt(p*p+q*q-2*p*q*C(th));
+return{prompt:`Find the area of triangle ${n.join('')} given ${lc(x)}=${p}, ${lc(y)}=${q} and ${z}=${th}°. Round to the nearest tenth.`,svg:svgTri(n,[p,q,c],{v:['','',th+'°'],s:[p,q,'']}),fields:[num('Area',K,'square units')],
+sol:`The angle ${z} is between sides ${lc(x)} and ${lc(y)}, so<br>K = ½·${lc(x)}·${lc(y)}·sin ${z} = ½(${p})(${q})·sin ${th}° ≈ <b>${f1(K)}</b> square units.`}};
+G.aas=()=>{const n=pick(NS);let i,j,k;do{i=R(25,95);j=R(25,95);k=180-i-j}while(k<20||k>110);const ix=shuf([0,1,2]),[I,J,K]=ix,ang=[];ang[I]=i;ang[J]=j;ang[K]=k;
+const asa=Math.random()<.5,g=asa?K:J,s0=R(8,40),rt=s0/S(ang[g]),sd=ang.map(a=>rt*S(a)),ans=sd[I];
+const v=['','',''],s=['','',''];v[I]=i+'°';v[J]=j+'°';v[K]='?';s[g]=s0;s[I]='?';
+return{prompt:`In triangle ${n.join('')}, ${n[I]}=${i}°, ${n[J]}=${j}° and ${lc(n[g])}=${s0}. Find ${n[K]} and ${lc(n[I])}. Round to the nearest tenth where needed.`,svg:svgTri(n,sd,{v,s}),
+fields:[num('Angle '+n[K],k,'°'),num('Side '+lc(n[I]),ans,'')],
+sol:`${n[K]} = 180° − ${i}° − ${j}° = <b>${k}°</b>.<br>Law of sines: ${lc(n[I])}/sin ${n[I]} = ${lc(n[g])}/sin ${n[g]}, so ${lc(n[I])} = ${s0}·sin ${i}° ÷ sin ${ang[g]}° ≈ <b>${f1(ans)}</b>.`}};
+function ambSols(A,a,b){const s=b*S(A)/a;if(s>1)return[];const B1=deg(Math.asin(s)),B2=180-B1,r=[];if(A+B1<180)r.push(B1);if(Math.abs(B2-B1)>1e-6&&A+B2<180)r.push(B2);return r.sort((p,q)=>p-q)}
+G.amb=()=>{const n=pick(NS),want=pick([0,1,1,2,2]);let A,a,b,r,s,t=0;do{A=R(20,125);a=R(8,30);b=R(8,30);s=b*S(A)/a;r=ambSols(A,a,b);t++}while((r.length!==want||Math.abs(s-1)<.04)&&t<5000);
+const B=n[1],sol=s>1?`sin ${B} = ${b}·sin ${A}° ÷ ${a} ≈ ${s.toFixed(3)}. This is greater than 1, which is impossible, so there is <b>no solution</b>.`:
+`sin ${B} = ${b}·sin ${A}° ÷ ${a} ≈ ${s.toFixed(3)}, so ${B} ≈ ${f1(deg(Math.asin(s)))}° or ${f1(180-deg(Math.asin(s)))}°.<br>Check each against ${A}° + ${B} &lt; 180°: ${r.length===2?'both work, so there are <b>2 solutions</b>: '+r.map(x=>f1(x)+'°').join(' and ')+'.':r.length===1?'only '+f1(r[0])+'° works, so there is <b>1 solution</b>.':'none work.'}`;
+return{prompt:`Determine the number of solutions, then give all possible measures of ${B} in triangle ${n.join('')}. ${n[0]}=${A}°, ${lc(n[0])}=${a}, ${lc(B)}=${b}. Round to the nearest tenth.`,
+fields:[sel('Number of solutions',r.length,[[0,'0'],[1,'1'],[2,'2']]),num(B+' (first solution)',r[0]||0,'°'),num(B+' (second solution)',r[1]||0,'°')],
+grade:v=>{const ok0=v[0]===String(r.length);let o1,o2;if(r.length===0)o1=o2=blank(v[1])&&blank(v[2]);else if(r.length===1){o1=close(v[1],r[0],.15);o2=blank(v[2])}else o1=o2=pairOK(v[1],v[2],r,.15);return[ok0,o1,o2]},
+note:'Leave a box empty if there is no solution for it.',sol}};
+G.lcs=()=>{const n=pick(NS),t=R(0,2),u=(t+1)%3,w=(t+2)%3,p=R(8,30),q=R(8,30),th=R(25,140),a=Math.sqrt(p*p+q*q-2*p*q*C(th)),sd=[],v=['','',''],s=['','',''];
+sd[u]=p;sd[w]=q;sd[t]=a;v[t]=th+'°';s[u]=p;s[w]=q;s[t]='?';
+return{prompt:`In triangle ${n.join('')}, ${lc(n[u])}=${p}, ${lc(n[w])}=${q} and ${n[t]}=${th}°. Find ${lc(n[t])} to the nearest tenth.`,svg:svgTri(n,sd,{v,s}),fields:[num('Side '+lc(n[t]),a,'')],
+sol:`Law of cosines: ${lc(n[t])}² = ${lc(n[u])}² + ${lc(n[w])}² − 2·${lc(n[u])}·${lc(n[w])}·cos ${n[t]}<br>${lc(n[t])}² = ${p}² + ${q}² − 2(${p})(${q})cos ${th}° ≈ ${f1(a*a)}<br>${lc(n[t])} ≈ <b>${f1(a)}</b>.`}};
+G.lcg=()=>{const n=pick(NS);let a,b,c;do{a=R(6,30);b=R(6,30);c=R(6,30)}while(a+b<c+3||a+c<b+3||b+c<a+3);const sd=[a,b,c],t=R(0,2),u=(t+1)%3,w=(t+2)%3,cs=(sd[u]**2+sd[w]**2-sd[t]**2)/(2*sd[u]*sd[w]),A=deg(Math.acos(cs)),v=['','',''];v[t]='?';
+return{prompt:`In triangle ${n.join('')}, ${lc(n[0])}=${a}, ${lc(n[1])}=${b} and ${lc(n[2])}=${c}. Find the measure of angle ${n[t]} to the nearest tenth.`,svg:svgTri(n,sd,{v,s:sd}),fields:[num('Angle '+n[t],A,'°')],
+sol:`cos ${n[t]} = (${lc(n[u])}² + ${lc(n[w])}² − ${lc(n[t])}²) ÷ (2·${lc(n[u])}·${lc(n[w])}) = (${sd[u]}² + ${sd[w]}² − ${sd[t]}²) ÷ (2·${sd[u]}·${sd[w]}) ≈ ${cs.toFixed(4)}<br>${n[t]} = cos⁻¹(${cs.toFixed(4)}) ≈ <b>${f1(A)}°</b>.`}};
+G.choose=()=>{const n=pick(NS),[x,y,z]=n,cs=[
+['SSS',`${lc(x)}=${R(10,20)}, ${lc(y)}=${R(21,25)} and ${lc(z)}=${R(26,30)}`,'c'],
+['SAS',`${lc(x)}=${R(8,30)}, ${lc(y)}=${R(8,30)} and ${z}=${R(30,130)}°`,'c'],
+['AAS',`${x}=${R(30,70)}°, ${y}=${R(30,70)}° and ${lc(y)}=${R(8,30)}`,'s'],
+['ASA',`${x}=${R(30,70)}°, ${y}=${R(30,70)}° and ${lc(z)}=${R(8,30)}`,'s'],
+['SSA',`${x}=${R(30,120)}°, ${lc(x)}=${R(10,30)} and ${lc(y)}=${R(8,30)}`,'s']],cc=pick(cs),W=cc[2]==='s';
+const r1='I have (or can find) a side and its opposite angle, so I can set up a ratio.',r2='I know two sides and the included angle, or all three sides, with no side–opposite angle pair.';
+const ex=W?'Law of sines: '+r1:'Law of cosines: '+r2;
+return{prompt:`You are solving triangle ${n.join('')} given ${cc[1]}. Which formula would you use first, and why?`,
+fields:[sel('Formula',W?'s':'c',[['s','Law of sines'],['c','Law of cosines']]),sel('Why',W?'1':'2',shuf([['1',r1],['2',r2],['3','The triangle has a right angle, so SOH-CAH-TOA works.'],['4','I know all three angles.']]))],
+sol:`This is the <b>${cc[0]}</b> case. ${ex}`}};
+G.word=()=>{const k=R(0,2);
+if(k===0){const pl=pick([['Venus',67.6,12,40],['Mercury',36,8,20]]),al=R(pl[2],pl[3]),E=91.66,V=pl[1],s=E*S(al)/V,t1=deg(Math.asin(s)),t2=180-t1,d=[t1,t2].map(t=>V*S(180-al-t)/S(al)).sort((p,q)=>p-q);
+return{prompt:`The orbits of Earth and ${pl[0]} are circular, with the sun in the center. A sighting of ${pl[0]} is made from Earth, and the angle α between the sun and ${pl[0]} is found to be ${al}°. Earth is ${E} million miles from the sun, and ${pl[0]} is ${V} million miles from the sun. What are the two possible distances from Earth to ${pl[0]}?`,
+fields:[num('Distance 1',d[0],'million miles',.5),num('Distance 2',d[1],'million miles',.5)],grade:v=>{const o=pairOK(v[0],v[1],d,.5);return[o,o]},note:'Give each to the nearest tenth. Either order is fine.',
+sol:`Law of sines for the angle at ${pl[0]}: sin θ = ${E}·sin ${al}° ÷ ${V} ≈ ${s.toFixed(3)}, so θ ≈ ${f1(t1)}° or ${f1(t2)}°.<br>The angle at the sun is 180° − ${al}° − θ, then distance = ${V}·sin(sun angle) ÷ sin ${al}°.<br>Distances ≈ <b>${f1(d[0])}</b> and <b>${f1(d[1])}</b> million miles.`}}
+if(k===1){const p=R(12,30)*2,q=R(12,30)*2,h=R(2,4),th=R(40,140),d1=p*h,d2=q*h,d=Math.sqrt(d1*d1+d2*d2-2*d1*d2*C(th));
+return{prompt:`Two ships leave a harbor at the same time on courses that form a ${th}° angle. Ship 1 travels at ${p} mph and Ship 2 at ${q} mph. How far apart are they after ${h} hours? Round to the nearest tenth.`,fields:[num('Distance apart',d,'miles')],
+sol:`After ${h} hours the ships are ${d1} and ${d2} miles from the harbor, with ${th}° between them (SAS, so law of cosines).<br>d² = ${d1}² + ${d2}² − 2(${d1})(${d2})cos ${th}° ≈ ${f1(d*d)}, so d ≈ <b>${f1(d)}</b> miles.`}}
+let al,be;do{al=R(35,80);be=R(35,80)}while(al+be>150);const L=R(80,200),d=L*S(be)/S(al+be);
+return{prompt:`Two surveyors stand ${L} meters apart on a straight shore, at points A and B. A boat is sighted from both. The angle at A between the shore and the boat is ${al}°, and the angle at B is ${be}°. How far is the boat from A? Round to the nearest tenth.`,fields:[num('Distance from A',d,'meters')],
+sol:`The angle at the boat is 180° − ${al}° − ${be}° = ${180-al-be}°. The side from A to the boat is opposite B, and AB is opposite the boat's angle.<br>d ÷ sin ${be}° = ${L} ÷ sin ${180-al-be}°, so d = ${L}·sin ${be}° ÷ sin ${180-al-be}° ≈ <b>${f1(d)}</b> m.`}};
+let lastIn=null;document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input.m'))lastIn=e.target});
+function ins(t,back){const el=lastIn;if(!el||el.disabled)return;const s=el.selectionStart,e=el.selectionEnd;el.value=el.value.slice(0,s)+t+el.value.slice(e);const p=s+t.length-back;el.focus();el.setSelectionRange(p,p)}
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild},app=document.getElementById('app');
+function bump(topic,right){const s=mem.stats[topic]||(mem.stats[topic]={tried:0,right:0});s.tried++;if(right)s.right++;save()}
+function renderQ(box,topic,opts){const q=G[topic]();q.topic=topic;const T=TOPICS.find(t=>t.id===topic),hasNum=q.fields.some(f=>f.type==='num');
+const fl=q.fields.map((f,i)=>f.type==='num'?`<div class="fld"><label for="f${i}">${f.label}</label><input class="m" id="f${i}" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="text"> <span>${f.suf}</span></div>`:
+`<div class="fld"><label for="f${i}">${f.label}</label><select id="f${i}"><option value="">Choose…</option>${f.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`).join('');
+box.innerHTML=`<div class="card"><div class="q">${q.prompt}</div>${q.svg||''}${hasNum?`<div class="tb" aria-label="Math input buttons"><button type="button" data-i="√()|1" title="square root">√</button><button type="button" data-i="π|0" title="pi">π</button><button type="button" data-i="()/()|4" title="fraction">a/b</button><button type="button" data-i="^|0" title="exponent">xⁿ</button><button type="button" data-i="°|0" title="degrees">°</button></div>`:''}${fl}${q.note?`<div class="sub">${q.note}</div>`:''}
+<div class="row"><button class="pri" data-a="check">Check answer</button><button data-a="hint">Hint</button><button data-a="new">${opts.mixed?'Skip (counts as missed)':'Try a new version'}</button></div>
+<div class="hint" hidden></div><div class="fb" hidden></div><div class="sol" hidden></div><div class="row after" hidden></div></div>`;
+box.querySelectorAll('.tb button').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{const[t,k]=b.dataset.i.split('|');ins(t,+k)}});
+const el=i=>box.querySelector('#f'+i),hint=box.querySelector('.hint'),fb=box.querySelector('.fb'),sol=box.querySelector('.sol'),aft=box.querySelector('.after');let done=false;
+function finish(vals,right){done=true;bump(topic,right);box.querySelectorAll('input,select,[data-a=check]').forEach(x=>x.disabled=true);box.querySelector('[data-a=new]').hidden=true;sol.hidden=false;sol.innerHTML='<b>Worked solution</b><br>'+q.sol;aft.hidden=false;
+aft.innerHTML=`<button class="pri" data-a="next">${opts.mixed?'Next question':'Try a new version'}</button>`;aft.firstChild.onclick=()=>opts.next(right)}
+box.querySelector('[data-a=hint]').onclick=()=>{hint.hidden=!hint.hidden;hint.innerHTML=`<b>Hint:</b> ${T.hint}<ul class="vid">${VID[topic].map(v=>`<li><a href="${v.u}" target="_blank" rel="noopener">${v.t}</a></li>`).join('')}<li><a href="https://mathispower4u.com/" target="_blank" rel="noopener">Mathispower4u trigonometry video library</a></li></ul>`};
+box.querySelector('[data-a=new]').onclick=()=>{if(opts.mixed){finish([],false);fb.hidden=false;fb.className='fb bad';fb.textContent='Skipped. Here is how to solve it.'}else opts.next(false,true)};
+box.querySelector('[data-a=check]').onclick=()=>{if(done)return;const vals=q.fields.map((f,i)=>el(i).value);if(q.fields.every((f,i)=>f.type==='num'||q.grade?blank(vals[i]):vals[i]==='')&&vals.every(blank)){fb.hidden=false;fb.className='fb bad';fb.textContent='Enter an answer first.';return}
+const sels=q.fields.every((f,i)=>f.type!=='sel'||vals[i]!=='');if(!sels){fb.hidden=false;fb.className='fb bad';fb.textContent='Choose an option in each drop-down first.';return}
+const res=q.grade?q.grade(vals):q.fields.map((f,i)=>f.type==='sel'?vals[i]===f.ans:close(vals[i],f.ans,f.tol));
+if(!q.grade&&q.fields.some((f,i)=>f.type==='num'&&isNaN(parse(vals[i])))){fb.hidden=false;fb.className='fb bad';fb.textContent='One answer is not a number I can read. Use digits and the buttons above, such as √(3) or (1)/(2).';return}
+res.forEach((r,i)=>{el(i).classList.add(r?'ok':'bad')});const all=res.every(Boolean);fb.hidden=false;fb.className='fb '+(all?'ok':'bad');fb.textContent=all?'Correct!':'Not quite. Compare your work with the solution below, then try a new version.';finish(vals,all)}}
+function head(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
+let view='check',ptopic='area';
+function show(v,t){view=v;if(t)ptopic=t;head();if(v==='check')vCheck();else if(v==='practice')vPractice();else vMixed();window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function vCheck(){const lab={k:'I know it',t:'I think I know it',d:"I don't know it"},cnt={k:0,t:0,d:0,u:0};TOPICS.forEach(t=>cnt[mem.rate[t.id]||'u']++);
+const next=TOPICS.find(t=>mem.rate[t.id]==='d')||TOPICS.find(t=>!mem.rate[t.id])||TOPICS.find(t=>mem.rate[t.id]==='t');
+app.innerHTML=`<div class="card"><h2>Rate yourself on each topic</h2><p class="sub">Be honest. This is only for you, and nothing leaves this device. Rated ${TOPICS.length-cnt.u} of ${TOPICS.length}: ${cnt.k} know it, ${cnt.t} think so, ${cnt.d} don't know it.</p>
+<div class="bar"><i style="width:${cnt.k/TOPICS.length*100}%"></i></div>${next?`<p>Suggested next step: <b>${next.name}</b> <button data-p="${next.id}">Practice this</button></p>`:'<p><b>You rated every topic "I know it."</b> Try a mixed practice test to check.</p>'}
+${TOPICS.map(t=>{const s=mem.stats[t.id],r=mem.rate[t.id];return`<div class="trow"><div class="nm">${t.name}<small>${s?`Practice: ${s.right} correct of ${s.tried} tried`:'Not practiced yet'}</small></div><div class="rate" role="group" aria-label="Rating for ${t.name}">${['k','t','d'].map(c=>`<button class="${c}" data-r="${t.id}|${c}" aria-pressed="${r===c}">${lab[c]}</button>`).join('')}</div><button data-p="${t.id}">Practice</button></div>`}).join('')}
+<div class="row"><button class="pri" data-m="1">Start mixed test practice</button><button id="rst">Reset my ratings and scores</button></div></div>`;
+app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const[id,c]=b.dataset.r.split('|');if(mem.rate[id]===c)delete mem.rate[id];else mem.rate[id]=c;save();vCheck()});
+app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show('practice',b.dataset.p));app.querySelector('[data-m]').onclick=()=>show('mixed');
+const rb=app.querySelector('#rst');rb.onclick=()=>{if(rb.dataset.c){mem={rate:{},stats:{}};save();vCheck()}else{rb.dataset.c=1;rb.textContent='Click again to erase everything'}}}
+function vPractice(){app.innerHTML=`<div class="chips" role="group" aria-label="Topic">${TOPICS.map(t=>`<button data-t="${t.id}" class="${t.id===ptopic?'on':''}">${t.name}</button>`).join('')}</div><h2>${TOPICS.find(t=>t.id===ptopic).name}</h2><div id="qb"></div>`;
+app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show('practice',b.dataset.t));const go=()=>renderQ(app.querySelector('#qb'),ptopic,{next:go});go()}
+function vMixed(){const N=10;let i=0,score=0,miss={};const run=()=>{if(i>=N){const w=Object.keys(miss);app.innerHTML=`<div class="card"><h2>Test practice finished</h2><div class="big">${score} / ${N}</div><p>${score>=9?'Excellent work.':score>=7?'Solid. Review the topics below.':'Keep practicing. Start with the topics below.'}</p>${w.length?`<p>Topics to review:</p><div class="chips">${w.map(id=>`<button data-p="${id}">${TOPICS.find(t=>t.id===id).name} (missed ${miss[id]})</button>`).join('')}</div>`:'<p>You got every question right.</p>'}<div class="row"><button class="pri" id="again">Take another mixed test</button><button id="bk">Back to my checklist</button></div></div>`;
+app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show('practice',b.dataset.p));app.querySelector('#again').onclick=()=>vMixed();app.querySelector('#bk').onclick=()=>show('check');return}
+const t=pick(TOPICS).id;app.innerHTML=`<h2>Mixed test practice</h2><p class="sub">Question ${i+1} of ${N}. Questions come from every topic in random order. Score so far: ${score}.</p><div id="qb"></div>`;
+renderQ(app.querySelector('#qb'),t,{mixed:true,next:ok=>{if(ok)score++;else miss[t]=(miss[t]||0)+1;i++;run()}})};run()}
+show('check');
+</script></body></html>
